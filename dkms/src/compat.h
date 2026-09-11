@@ -55,6 +55,17 @@
 #endif
 
 /*
+ * EML capability delay masks
+ * - 7.2 renamed IEEE80211_EML_CAP_EMLSR_{PADDING,TRANSITION}_DELAY to
+ *   IEEE80211_EML_CAP_EML_* (same values, now shared with EMLMR)
+ * - Keyed on the define rather than the version so backports still build
+ */
+#ifndef IEEE80211_EML_CAP_EML_PADDING_DELAY
+#define IEEE80211_EML_CAP_EML_PADDING_DELAY    IEEE80211_EML_CAP_EMLSR_PADDING_DELAY
+#define IEEE80211_EML_CAP_EML_TRANSITION_DELAY IEEE80211_EML_CAP_EMLSR_TRANSITION_DELAY
+#endif
+
+/*
  * ieee80211_iterate_active_interfaces() callback signature
  * Stable across 6.8-6.19+
  */
